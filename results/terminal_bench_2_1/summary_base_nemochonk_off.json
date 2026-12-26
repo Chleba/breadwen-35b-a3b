@@ -1,0 +1,146 @@
+{
+  "adaptive-rejection-sampler": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 5,
+    "out_tokens": 3272
+  },
+  "break-filter-js-from-html": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 7,
+    "out_tokens": 5764
+  },
+  "build-pmars": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 13,
+    "out_tokens": 14991
+  },
+  "chess-best-move": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 11,
+    "out_tokens": 21663
+  },
+  "code-from-image": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 12,
+    "out_tokens": 11318
+  },
+  "configure-git-webserver": {
+    "reward": 1.0,
+    "exception": "AgentTimeoutError",
+    "steps": 7,
+    "out_tokens": 13960
+  },
+  "constraints-scheduling": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 5,
+    "out_tokens": 11354
+  },
+  "count-dataset-tokens": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 15,
+    "out_tokens": 24651
+  },
+  "db-wal-recovery": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 8,
+    "out_tokens": 7876
+  },
+  "git-multibranch": {
+    "reward": 1.0,
+    "exception": "AgentTimeoutError",
+    "steps": 11,
+    "out_tokens": 27918
+  },
+  "large-scale-text-editing": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 7,
+    "out_tokens": 12762
+  },
+  "log-summary-date-ranges": {
+    "reward": 1.0,
+    "exception": "AgentTimeoutError",
+    "steps": 4,
+    "out_tokens": 7179
+  },
+  "merge-diff-arc-agi-task": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 12,
+    "out_tokens": 18228
+  },
+  "model-extraction-relu-logits": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 3,
+    "out_tokens": 3296
+  },
+  "multi-source-data-merger": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 3,
+    "out_tokens": 3228
+  },
+  "nginx-request-logging": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 2,
+    "out_tokens": 1550
+  },
+  "overfull-hbox": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 5,
+    "out_tokens": 6619
+  },
+  "password-recovery": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 7,
+    "out_tokens": 9248
+  },
+  "pytorch-model-cli": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 7,
+    "out_tokens": 9334
+  },
+  "pytorch-model-recovery": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 9,
+    "out_tokens": 21021
+  },
+  "query-optimize": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 11,
+    "out_tokens": 26261
+  },
+  "sparql-university": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 4,
+    "out_tokens": 4454
+  },
+  "sqlite-db-truncate": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 7,
+    "out_tokens": 10693
+  },
+  "tune-mjcf": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 14,
+    "out_tokens": 21811
+  }
+}

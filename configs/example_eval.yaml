@@ -1,0 +1,29 @@
+# Sanitized Reference Evaluation Configuration (jepa_rsi_llm)
+# Replace placeholders with your local OpenAI-compatible serving endpoint (vLLM, SGLang, or BreadGin).
+
+model:
+  base_hf_id: "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+  posttrained_hf_id: "chleba/breadchonk-nano-95b"
+  served_model_name: "breadchonk-nano-95b"
+  api_base: "http://127.0.0.1:8000/v1"
+  api_key: "dummy"
+
+sampling:
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  reasoning_effort_matilda: "high"
+  reasoning_effort_terminal_bench: "max"
+  max_input_tokens: 131072
+  max_output_tokens: 32768
+
+benchmarks:
+  matilda24:
+    suite_path: "data/matilda24_suite.jsonl"   # Built via: python jepa_rsi/prepare_matilda24.py
+    workers: 8
+  terminal_bench_2_1:
+    dataset: "terminal-bench/terminal-bench-2-1"
+    split_manifest: "results/terminal_bench_2_1/split_plan.json"
+    agent: "terminus-2"
+    concurrency: 8
+    max_retries: 2

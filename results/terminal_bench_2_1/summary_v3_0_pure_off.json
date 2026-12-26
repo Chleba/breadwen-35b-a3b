@@ -1,0 +1,146 @@
+{
+  "adaptive-rejection-sampler": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 4,
+    "out_tokens": 916
+  },
+  "break-filter-js-from-html": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 6,
+    "out_tokens": 2480
+  },
+  "build-pmars": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 15,
+    "out_tokens": 11017
+  },
+  "chess-best-move": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 16,
+    "out_tokens": 22049
+  },
+  "code-from-image": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 8,
+    "out_tokens": 3468
+  },
+  "configure-git-webserver": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 9,
+    "out_tokens": 10350
+  },
+  "constraints-scheduling": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 5,
+    "out_tokens": 7895
+  },
+  "count-dataset-tokens": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 15,
+    "out_tokens": 17514
+  },
+  "db-wal-recovery": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 7,
+    "out_tokens": 4119
+  },
+  "git-multibranch": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 9,
+    "out_tokens": 12803
+  },
+  "large-scale-text-editing": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 9,
+    "out_tokens": 8823
+  },
+  "log-summary-date-ranges": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 6,
+    "out_tokens": 3821
+  },
+  "merge-diff-arc-agi-task": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 13,
+    "out_tokens": 18566
+  },
+  "model-extraction-relu-logits": {
+    "reward": 0.0,
+    "exception": "AgentTimeoutError",
+    "steps": 4,
+    "out_tokens": 907
+  },
+  "multi-source-data-merger": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 6,
+    "out_tokens": 6403
+  },
+  "nginx-request-logging": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 4,
+    "out_tokens": 3541
+  },
+  "overfull-hbox": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 10,
+    "out_tokens": 10878
+  },
+  "password-recovery": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 13,
+    "out_tokens": 18021
+  },
+  "pytorch-model-cli": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 11,
+    "out_tokens": 10413
+  },
+  "pytorch-model-recovery": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 11,
+    "out_tokens": 15497
+  },
+  "query-optimize": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 16,
+    "out_tokens": 34590
+  },
+  "sparql-university": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 12,
+    "out_tokens": 15969
+  },
+  "sqlite-db-truncate": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 8,
+    "out_tokens": 6929
+  },
+  "tune-mjcf": {
+    "reward": 1.0,
+    "exception": null,
+    "steps": 9,
+    "out_tokens": 8885
+  }
+}

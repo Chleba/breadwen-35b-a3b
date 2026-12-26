@@ -1,0 +1,140 @@
+# `jepa_rsi_llm` — Latent JEPA + Verifiable RSI Evaluation & Reference Framework
+
+![JEPA-RSI Banner](assets/jepa_rsi_banner.png)
+
+<p align="center">
+  <a href="results/terminal_bench_2_1/TB21_PURE_WEIGHTS_REPORT.md"><strong>Terminal-Bench 2.1 Report</strong></a> ·
+  <a href="results/matilda24_nemochonk/MATILDA24_FULL_V3_1_SOUP_VS_BASE.md"><strong>Full Matilda-24 Report (95B)</strong></a> ·
+  <a href="results/matilda24/MATILDA24_FULL_V5_4_REPORT.md"><strong>Full Matilda-24 Report (35B)</strong></a> ·
+  <a href="https://huggingface.co/chleba/breadchonk-nano-95b"><strong>Hugging Face (`breadchonk-nano-95b`)</strong></a>
+</p>
+
+## Overview
+
+`jepa_rsi_llm` pairs a detached Latent JEPA (Joint Embedding Predictive Architecture) representation model with deterministic, execution-verified Recursive Self-Improvement (RSI) post-training—avoiding LLM-as-a-judge drift and catastrophic forgetting while distilling reasoning conciseness permanently into standard model weights. This public repository provides the reference architecture components, deterministic zero-LLM-judge graders, and reproducible evaluation harnesses used to independently verify [`chleba/breadchonk-nano-95b`](https://huggingface.co/chleba/breadchonk-nano-95b) (`v3.0`) against untouched base [`mistralai/NemoChonk-Nano-95B-A7B-Preview`](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview).
+
+> **Public vs. Private Scope:** The 95B scaling recipe, data curation and on-policy harvesting pipelines, Temporal Step-PRM / Dual-Probe JEPA distillation schedules, orthogonal weight souping scripts, and final production hyperparameters are kept in a private repository maintained by **CHD Data s.r.o.** and can be shared privately with research teams for verification.
+
+---
+
+## Verified Results: `chleba/breadchonk-nano-95b` (`v3.0`) vs. Base `NemoChonk-Nano-95B`
+
+All numbers below are evaluated strictly head-to-head on **pure baked model weights** (standard safetensors, zero custom inference plugins or runtime steering hooks, 100% deterministic graders).
+
+### 1. Terminal-Bench 2.1 (`TB21-Eval-24`, Harbor `v0.31.0` + `terminus-2`)
+
+Evaluated on a deterministic **24-task stratified subset** of `terminal-bench/terminal-bench-2-1` spanning 13 categories (19 medium, 4 hard, 1 easy; 0 GPU tasks; `agent_timeout <= 1200s`; exact task list in [`results/terminal_bench_2_1/split_plan.json`](results/terminal_bench_2_1/split_plan.json)), using `reasoning_effort="max"` and `temperature=1.0`:
+
+| Model (Pure Baked Weights) | Pass Rate | Absolute Δ | Relative Δ | Paired W / L / T | Agent Timeouts | Wrong Answers | Total Output Tokens | Wall-Clock |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Base `mistralai/NemoChonk-Nano-95B-A7B-Preview` | `12 / 24` (`50.0%`) | baseline | baseline | — | `12` | `0` | `298,451` | `58m 17s` |
+| **`chleba/breadchonk-nano-95b` (`v3.0`)** | **`21 / 24` (`87.5%`)** | **`+37.5 pp`** | **`+75.0%`** | **`9W / 0L / 15T`** | **`3` (`−75.0%`)** | **`0`** | **`255,854` (`−14.3%`)** | **`~35m` (`1.66×` faster)** |
+
+- **Statistical significance:** Exact two-sided McNemar `p = 0.0039`; 10,000-sample paired bootstrap **95% CI `[+16.7 pp, +58.3 pp]`**. Full per-task breakdown: [`results/terminal_bench_2_1/TB21_PURE_WEIGHTS_REPORT.md`](results/terminal_bench_2_1/TB21_PURE_WEIGHTS_REPORT.md).
+
+### 2. Full 24/24 Matilda-24 Regression & Capability Suite (`n = 2,396`, Unseen) + Fixed 3D-55 (`n = 55`)
+
+| Benchmark Suite (`temp=1.0`, Zero LLM Judge) | Base `NemoChonk-95B` | **`breadchonk-nano-95b v3.0`** | **Absolute Δ** | Notes |
+| :--- | :---: | :---: | :---: | :--- |
+| **Full Matilda-24 Macro-24 (`n = 2,396`)** | `83.74%` | **`84.90%`** | **`+1.16 pp`** | `95% CI [+0.12, +2.22]`, `−32.5%` avg tokens (`1,446 → 975`), `−47.2%` cap-hits (`176 → 93`) |
+| **Full Matilda-24 Micro (`n = 2,396`)** | `83.60%` | **`84.85%`** | **`+1.25 pp`** | `+30` net solved (`2,003 → 2,033`) |
+| &nbsp;&nbsp;↳ **Code & Tools (`5` benchmarks)** | `84.8%` | **`89.2%`** | **`+4.4 pp`** | `5/5` sweep: `LiveCodeBench 72.5% (+11.2 pp)`, `HumanEval+ 94.5% (+7.3 pp)`, `MBPP+ 95.8% (+3.3 pp)`, `CRUXEval 92.0%`, `BFCL 91.1%` |
+| &nbsp;&nbsp;↳ **Maths (`5` benchmarks)** | `90.2%` | **`91.7%`** | **`+1.5 pp`** | `AIME 2025 96.7% (+3.3 pp)`, `HMMT 2025 93.3%`, `TheoremQA 82.0% (+5.0 pp)` |
+| &nbsp;&nbsp;↳ **Reasoning (`2` benchmarks)** | `68.9%` | **`70.5%`** | **`+1.6 pp`** | `BBEH 43.5% (+3.3 pp)`, `ZebraLogic 97.5%` |
+| &nbsp;&nbsp;↳ **Science & General (`5` benchmarks)** | `79.1%` | **`79.4%`** | **`+0.3 pp`** | `GPQA Diamond 83.8% (+2.5 pp)`, `SuperGPQA 65.8% (+2.5 pp)` |
+| &nbsp;&nbsp;↳ **Instructions & Long Ctx (`4` benchmarks)** | `87.0%` | `86.4%` | `-0.6 pp` | `RULER 100.0%`, `Belebele 97.0%`, `LongBench v2 64.6%` |
+| &nbsp;&nbsp;↳ **Professional (`3` benchmarks)** | `84.5%` | `83.2%` | `-1.3 pp` | `MedQA 96.0%`, `LegalBench 86.5%`, `FinQA 67.0%` |
+| **Fixed 3D-55 (`n = 55`, Node Three.js + Python)** | `96.4%` (`53/55`) | **`96.4%` (`53/55`)** | `0.0 pp` | `100%` Three.js (`15/15`), `100%` Solid (`15/15`), `100%` Spatial (`15/15`) |
+
+Full 24-benchmark paired table: [`results/matilda24_nemochonk/MATILDA24_FULL_V3_1_SOUP_VS_BASE.md`](results/matilda24_nemochonk/MATILDA24_FULL_V3_1_SOUP_VS_BASE.md).
+*(Earlier 35B reference proof on Qwen4-35B-A3B: [`results/matilda24/MATILDA24_FULL_V5_4_REPORT.md`](results/matilda24/MATILDA24_FULL_V5_4_REPORT.md).)*
+
+---
+
+## Reproducing the Evaluations Against Hugging Face
+
+### 1. Serve `chleba/breadchonk-nano-95b` (Standard `vLLM` or `BreadGin`)
+
+```bash
+# Option A: Standard vLLM (H100 / H200 / Blackwell)
+vllm serve chleba/breadchonk-nano-95b \
+  --served-model-name breadchonk-nano-95b \
+  --port 8000
+
+# Option B: Native Rust+CUDA BreadGin (https://github.com/Chleba/breadgin)
+hf download chleba/breadchonk-nano-95b --local-dir ./models/breadchonk-nano-95b
+breadgin serve --model-dir ./models/breadchonk-nano-95b \
+  --served-model-name breadchonk-nano-95b --parallel auto --port 8000
+```
+
+### 2. Run Terminal-Bench 2.1 (`TB21-Eval-24`)
+
+```bash
+uv tool install harbor
+MODEL_NAME=breadchonk-nano-95b JOB_NAME=breadchonk_v3_0 bash scripts/eval_terminal_bench_2_1.sh
+```
+
+Repeat with `mistralai/NemoChonk-Nano-95B-A7B-Preview` (`MODEL_NAME=nemochonk-base-95b`) for an exact paired baseline.
+
+### 3. Run Full Matilda-24 (`n = 2,396`, Deterministic Graders)
+
+```bash
+bash scripts/setup_machine.sh
+PYTHON_BIN=.venv-v54/bin/python API_BASE=http://127.0.0.1:8000/v1 LABEL=breadchonk_v3_0 \
+  bash scripts/run_matilda24_eval.sh
+```
+
+---
+
+## Repository Structure
+
+```text
+jepa_rsi_llm/
+├── configs/example_eval.yaml                  # Sanitized evaluation config template
+├── jepa_rsi/
+│   ├── eval_matilda24.py                      # Resumable OpenAI-compatible Matilda-24 evaluator
+│   ├── matilda_graders.py                     # 100% deterministic zero-LLM-judge graders (24 suites)
+│   ├── prepare_matilda24.py                   # Reproducible Matilda-24 dataset builder
+│   ├── verifier.py                            # Python / SymPy / Rust / GLSL / Three.js verifiers
+│   ├── eval_three_nicefy.py                   # Headless Node.js Three.js evaluator
+│   ├── rollout_backends.py                    # OpenAI-compatible HTTP client
+│   ├── rewards_v54.py                         # Reference deadzone + anti-loop reward
+│   ├── dry_test_optimizer.py                  # Analytical BF16 ULP dry-test utility
+│   └── intact_reasoning_jepa.py               # Reference detached JEPA verifier module
+├── results/
+│   ├── terminal_bench_2_1/                    # TB21-Eval-24 split manifest + pure-weight summaries
+│   ├── matilda24_nemochonk/                   # Full 24/24 Matilda-24 paired report (95B)
+│   └── matilda24/                             # Full 24/24 Matilda-24 paired report (35B)
+├── scripts/
+│   ├── eval_terminal_bench_2_1.sh             # Reproducible Harbor terminus-2 TB21-Eval-24 runner
+│   ├── run_matilda24_eval.sh                  # Reproducible Matilda-24 runner
+│   └── setup_machine.sh                       # Portable Python venv bootstrap
+└── docs/MERGE_AND_DEPLOYMENT.md               # Deployment guide
+```
+
+---
+
+## Where to find us
+
+- **Website:** [chdata.cz](https://chdata.cz) (CHD Data s.r.o.)
+- **LinkedIn:** [Lukas Franek (Chleba)](https://www.linkedin.com/in/lukas-franek-82120423/)
+- **GitHub:** [github.com/Chleba](https://github.com/Chleba)
+- **Hugging Face:** [huggingface.co/chleba](https://huggingface.co/chleba)
+
+**Need even more efficiency or domain-specific accuracy?** The open releases are production-ready. Our enterprise versions at [**CHD Data s.r.o.**](https://chdata.cz) go further — fewer thinking tokens still, custom Latent JEPA post-training and online adaptation tuned to your exact workload, and native on-premise inference deployment so your data never leaves your network. Built for AI labs, inference providers, and enterprises running models at scale. Deployed on your infrastructure, or in the cloud and region you choose. [**Talk to our team → info@chdata.cz**](mailto:info@chdata.cz)
+
+## License
+
+- Repository source code: **Apache 2.0** ([LICENSE](LICENSE)).
+- Released `breadchonk-nano-95b` and `breadchonk-nano-95b-lora` weights: **Mistral 5 Ecosystem Open-Weight License** (see `LICENSE.md` in the Hugging Face model repositories; Attribution notice: `2026 - Mistral`).
+
+## Citation
+
+```bibtex
+@misc{jepa_rsi_chdata_2026,
+  title     = {JEPA-RSI: Native Latent JEPA + Verifiable Recursive Self-Improvement},
+  author    = {Lukas Franek and {CHD Data s.r.o.}},
+  year      = {2026},
+  url       = {https://chdata.cz},
+}
+```

@@ -1,0 +1,293 @@
+{
+  "dataset": "terminal-bench/terminal-bench-2-1",
+  "max_timeout_sec_filter": 1200,
+  "eligible_count": 55,
+  "eval_24": [
+    {
+      "name": "build-pmars",
+      "category": "software-engineering",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "break-filter-js-from-html",
+      "category": "security",
+      "difficulty": "medium",
+      "timeout_sec": 1200
+    },
+    {
+      "name": "configure-git-webserver",
+      "category": "system-administration",
+      "difficulty": "hard",
+      "timeout_sec": 900
+    },
+    {
+      "name": "db-wal-recovery",
+      "category": "file-operations",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "adaptive-rejection-sampler",
+      "category": "scientific-computing",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "count-dataset-tokens",
+      "category": "model-training",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "sparql-university",
+      "category": "data-querying",
+      "difficulty": "hard",
+      "timeout_sec": 900
+    },
+    {
+      "name": "chess-best-move",
+      "category": "games",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "constraints-scheduling",
+      "category": "personal-assistant",
+      "difficulty": "medium",
+      "timeout_sec": 1200
+    },
+    {
+      "name": "git-multibranch",
+      "category": "system-administration",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "log-summary-date-ranges",
+      "category": "data-processing",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "merge-diff-arc-agi-task",
+      "category": "debugging",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "pytorch-model-cli",
+      "category": "model-training",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "query-optimize",
+      "category": "data-science",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "model-extraction-relu-logits",
+      "category": "mathematics",
+      "difficulty": "hard",
+      "timeout_sec": 900
+    },
+    {
+      "name": "nginx-request-logging",
+      "category": "system-administration",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "multi-source-data-merger",
+      "category": "data-processing",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "overfull-hbox",
+      "category": "debugging",
+      "difficulty": "easy",
+      "timeout_sec": 750
+    },
+    {
+      "name": "pytorch-model-recovery",
+      "category": "model-training",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "code-from-image",
+      "category": "software-engineering",
+      "difficulty": "medium",
+      "timeout_sec": 1200
+    },
+    {
+      "name": "password-recovery",
+      "category": "security",
+      "difficulty": "hard",
+      "timeout_sec": 900
+    },
+    {
+      "name": "sqlite-db-truncate",
+      "category": "debugging",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "large-scale-text-editing",
+      "category": "file-operations",
+      "difficulty": "medium",
+      "timeout_sec": 1200
+    },
+    {
+      "name": "tune-mjcf",
+      "category": "scientific-computing",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    }
+  ],
+  "adapt_16": [
+    {
+      "name": "financial-document-processor",
+      "category": "data-processing",
+      "difficulty": "medium",
+      "timeout_sec": 1200
+    },
+    {
+      "name": "build-cython-ext",
+      "category": "debugging",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "hf-model-inference",
+      "category": "data-science",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "largest-eigenval",
+      "category": "mathematics",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "cancel-async-tasks",
+      "category": "software-engineering",
+      "difficulty": "hard",
+      "timeout_sec": 900
+    },
+    {
+      "name": "fix-code-vulnerability",
+      "category": "security",
+      "difficulty": "hard",
+      "timeout_sec": 900
+    },
+    {
+      "name": "extract-elf",
+      "category": "file-operations",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "modernize-scientific-stack",
+      "category": "scientific-computing",
+      "difficulty": "medium",
+      "timeout_sec": 600
+    },
+    {
+      "name": "cobol-modernization",
+      "category": "software-engineering",
+      "difficulty": "easy",
+      "timeout_sec": 900
+    },
+    {
+      "name": "openssl-selfsigned-cert",
+      "category": "security",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "gcode-to-text",
+      "category": "file-operations",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "raman-fitting",
+      "category": "scientific-computing",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "qemu-alpine-ssh",
+      "category": "system-administration",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "regex-log",
+      "category": "data-processing",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    },
+    {
+      "name": "fix-git",
+      "category": "software-engineering",
+      "difficulty": "easy",
+      "timeout_sec": 900
+    },
+    {
+      "name": "sanitize-git-repo",
+      "category": "security",
+      "difficulty": "medium",
+      "timeout_sec": 900
+    }
+  ],
+  "eval_24_names": [
+    "build-pmars",
+    "break-filter-js-from-html",
+    "configure-git-webserver",
+    "db-wal-recovery",
+    "adaptive-rejection-sampler",
+    "count-dataset-tokens",
+    "sparql-university",
+    "chess-best-move",
+    "constraints-scheduling",
+    "git-multibranch",
+    "log-summary-date-ranges",
+    "merge-diff-arc-agi-task",
+    "pytorch-model-cli",
+    "query-optimize",
+    "model-extraction-relu-logits",
+    "nginx-request-logging",
+    "multi-source-data-merger",
+    "overfull-hbox",
+    "pytorch-model-recovery",
+    "code-from-image",
+    "password-recovery",
+    "sqlite-db-truncate",
+    "large-scale-text-editing",
+    "tune-mjcf"
+  ],
+  "adapt_16_names": [
+    "financial-document-processor",
+    "build-cython-ext",
+    "hf-model-inference",
+    "largest-eigenval",
+    "cancel-async-tasks",
+    "fix-code-vulnerability",
+    "extract-elf",
+    "modernize-scientific-stack",
+    "cobol-modernization",
+    "openssl-selfsigned-cert",
+    "gcode-to-text",
+    "raman-fitting",
+    "qemu-alpine-ssh",
+    "regex-log",
+    "fix-git",
+    "sanitize-git-repo"
+  ]
+}
